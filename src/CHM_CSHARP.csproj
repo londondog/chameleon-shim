@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Drop-in replacement for iNTERFACEWARE Chameleon's CHM_CSHARP.dll (1.0.0.113) as used by Medcon
+    InterfaceServer.Runtime (Hemolink HL7Wrapper). Pure managed: parses the Mac-Lab HL7 itself, no CHM_LIB3.dll.
+    Identity must match the original exactly: CHM_CSHARP, 1.0.0.113, PublicKeyToken=1f86c89b8169e57b.
+    We only have the PUBLIC key (extracted from the original) -> DelaySign. NOT PublicSign: a public-signed DLL is
+    flagged "strong-name signed", so it only loads where strong-name bypass is on (Windows default). STIG-hardened
+    servers set AllowStrongNameBypass=0 and reject it (0x8013141A), and the sn -Vr skip list is ignored for it.
+    A delay-signed DLL loads anywhere that has the skip entry *,1f86c89b8169e57b (32- and 64-bit registry views).
+    See README.md "Hardened servers" and docs/DESIGN.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>CHM_CSHARP</AssemblyName>
+    <RootNamespace>iNTERFACEWARE.Chameleon</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyVersion>1.0.0.113</AssemblyVersion>
+    <FileVersion>1.0.0.113</FileVersion>
+    <InformationalVersion>1.0.0.113-medcon-hemolink-shim</InformationalVersion>
+    <Product>CHM_CSHARP replacement (Medcon Hemolink, no Chameleon engine)</Product>
+    <SignAssembly>true</SignAssembly>
+    <DelaySign>true</DelaySign>
+    <AssemblyOriginatorKeyFile>..\CHM_CSHARP.public.snk</AssemblyOriginatorKeyFile>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
